@@ -1,4 +1,3 @@
-
 # Fluid Plumbing LLC - Robots.txt
 # Website: https://fluidplumbingllc.com
 
@@ -22,5 +21,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-
-  
+Sitemap: https://www.fluidplumbingllc.com/sitemap-index.xml

@@ -389,11 +389,12 @@
 
 /* Links */
 .post-content a {
-	@apply text-primary hover:underline transition-colors duration-200;
+	@apply underline transition-colors duration-200;
+	color: #256477;
 }
 
 .post-content a:visited {
-	@apply text-primary-light;
+	color: #315b70;
 }
 
 /* Lists */

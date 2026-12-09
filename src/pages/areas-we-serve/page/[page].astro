@@ -31,10 +31,10 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props;
 ---
 
-<MainLayout title={`Equipment Fleet – Page ${page.currentPage} – Constructors`}>
+<MainLayout title={`Plumbing Service Areas – Page ${page.currentPage}`} description="Explore the Dayton-area communities served by Fluid Plumbing LLC.">
   <!-- Service Areas Showcase -->
   <section class="py-20 bg-bg-soft">
-    <HeadingSection label="Equipment Fleet" title="HEAVY MACHINERY" description="Explore Our Extensive Range of Construction Equipment" />
+    <HeadingSection label="Service Areas" title="Proudly serving the greater Dayton, OH area" description="Find residential and commercial plumbing services in your community." />
     
     <div class="max-w-7xl mx-auto px-4">
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">

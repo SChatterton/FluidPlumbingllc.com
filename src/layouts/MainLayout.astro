@@ -58,7 +58,7 @@ const {
 
 
 		<link rel="preload" href="/fonts/BebasNeue-Regular.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" as="image" href="/_astro/hero-bg.webp" />
+
 	</head>
 
 	<body class="font-sans bg-white overflow-x-hidden">
@@ -82,33 +82,15 @@ const {
 
 		
 		 
-		<!-- Google tag (gtag.js) -->
-	<script is:inline src="https://www.googletagmanager.com/gtag/js?id=AW-16506311868" async></script>
-	<script>
-			// @ts-nocheck
-			window.dataLayer = window.dataLayer || []
-			
-			function gtag(...args) {
-				dataLayer.push(args)
-			}
-
-			gtag('js', new Date())
-			gtag('config', 'AW-16506311868')
-		</script>
-		
-		
-		<!-- Google tag (gtag.js) -->
-		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-T4ETQX15RT"></script>
-		<script>
-			// @ts-nocheck
-			window.dataLayer = window.dataLayer || []
-			function gtag() {
-				dataLayer.push(arguments)
-			}
-			gtag('js', new Date())
-
-			gtag('config', 'G-T4ETQX15RT')
-		</script>
+		<!-- Single Google tag for both existing destinations -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-T4ETQX15RT"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T4ETQX15RT');
+  gtag('config', 'AW-16506311868');
+</script>
 
 		<!-- GLightbox -->
 		<script>

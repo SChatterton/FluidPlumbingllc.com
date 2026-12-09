@@ -30,13 +30,8 @@ const {
 					<!-- Animated Number -->
 					<div
 						class="stat-number font-display text-primary mb-2"
-						data-animate
-						data-counter={s.number}
-						data-duration="2000"
-						data-prefix=""
-						data-suffix={s.suffix ?? ""}
 					>
-						0
+						{s.number.toLocaleString('en-US')}{s.suffix ?? ''}
 					</div>
 
 					<p class="text-metal-gray font-medium">{s.label}</p>

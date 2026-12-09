@@ -41,3 +41,7 @@ We serve homeowners in Kettering, Dayton, and surrounding areas with reliable dr
 ### Specialized sewer services
 
 For backups affecting multiple fixtures, see [main sewer line cleaning](/services/main-sewer-line-cleaning/). For recurring stoppages or suspected pipe damage, learn about [sewer camera inspections](/services/sewer-camera-inspection/).
+
+### Hydrojetting and drain cleaning warranty
+
+Fluid Plumbing offers hydrojetting when appropriate for the pipe condition and blockage. High-pressure water can remove accumulated debris and buildup; inspection helps determine whether jetting or another cleaning method is suitable. Drain cleaning carries a 90-day warranty. Call to discuss the scope of your service.

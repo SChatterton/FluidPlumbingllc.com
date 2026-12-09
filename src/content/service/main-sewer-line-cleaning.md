@@ -32,3 +32,7 @@ Related services: [Drain cleaning](/services/drain-cleaning/) and [sewer camera 
 ### Request service
 
 Call [Fluid Plumbing at (937) 369-0346](tel:9373690346) with your service address and a description of the problem.
+
+### Is hydrojetting available?
+
+Yes. Hydrojetting is available when suitable for the sewer condition and obstruction. We assess the line before recommending a cleaning method. Drain cleaning carries a 90-day warranty.

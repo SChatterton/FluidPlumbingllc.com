@@ -1,12 +1,179 @@
 ---
-import FaqSection from '@src/components/FaqSection.astro';
-import HeadingPage from '@src/components/HeadingPage.astro';
-import MainLayout from '@src/layouts/MainLayout.astro';
+import HeadingPage from '@src/components/HeadingPage.astro'
+import MainLayout from '@src/layouts/MainLayout.astro'
+const groups = [
+  {
+    "id": "booking",
+    "title": "Booking, pricing & service areas",
+    "items": [
+      [
+        "What areas does Fluid Plumbing serve?",
+        "We serve Dayton, Kettering and nearby communities in the Miami Valley. Check our service area directory or call with your address.",
+        "/areas-we-serve/",
+        "View service areas"
+      ],
+      [
+        "How much does a plumbing service call cost?",
+        "Our standard dispatch fee is $55. Repair pricing depends on the problem and work required. Ask about any applicable emergency charges when scheduling."
+      ],
+      [
+        "How do I schedule plumbing service?",
+        "Call (937) 369-0346 or use our online booking option to request service. For urgent problems, call directly.",
+        "/about/#contact",
+        "Request service online"
+      ],
+      [
+        "Do you offer emergency plumbing 24/7?",
+        "Yes. Call us at any hour for urgent plumbing problems such as burst pipes or sewer backups. We can discuss response timing when you call.",
+        "/services/emergency-plumbing-services/",
+        "Emergency plumbing"
+      ],
+      [
+        "Do you offer discounts?",
+        "Senior, military and first-time customer discounts are available. Ask which discount applies when scheduling."
+      ],
+      [
+        "When is payment due? Is there a cancellation fee?",
+        "Payment is normally due upon completion. We do not charge cancellation fees."
+      ]
+    ]
+  },
+  {
+    "id": "drains",
+    "title": "Drain cleaning, hydrojetting & sewers",
+    "items": [
+      [
+        "Why does my drain keep clogging?",
+        "Recurring clogs may indicate buildup, roots, a deeper obstruction or damaged piping. A professional inspection can help identify the cause instead of repeatedly clearing the same symptom.",
+        "/services/drain-cleaning/",
+        "Drain cleaning"
+      ],
+      [
+        "How can I tell if my main sewer line is clogged?",
+        "Multiple fixtures backing up, gurgling toilets or sewage appearing in a lower-level drain can indicate a main sewer blockage. Stop using water if sewage is backing up and call for service.",
+        "/services/main-sewer-line-cleaning/",
+        "Main sewer cleaning"
+      ],
+      [
+        "What is hydrojetting, and do you offer it?",
+        "Yes. Hydrojetting uses high-pressure water to remove buildup and debris inside pipes. We evaluate the pipe condition and blockage before recommending jetting or mechanical cable cleaning."
+      ],
+      [
+        "When should I get a sewer camera inspection?",
+        "A camera inspection can help investigate recurring backups, suspected roots or damaged sewer piping. It may be useful before planning a sewer repair.",
+        "/services/sewer-camera-inspection/",
+        "Sewer camera inspections"
+      ],
+      [
+        "Do you warranty drain cleaning?",
+        "Yes. Fluid Plumbing provides a 90-day drain cleaning warranty. Contact us if you experience a problem after service."
+      ]
+    ]
+  },
+  {
+    "id": "water-heaters",
+    "title": "Water heaters",
+    "items": [
+      [
+        "Should I repair or replace my water heater?",
+        "Age, tank condition, leakage, repair cost and hot-water performance all matter. We can evaluate the unit and explain the options.",
+        "/services/water-heaters/",
+        "Water heater services"
+      ],
+      [
+        "What should I do if my water heater is leaking?",
+        "If safe, shut off the cold-water supply to the heater and its energy supply according to the manufacturer's instructions. Avoid standing water near electrical equipment and call for service."
+      ],
+      [
+        "Do you install tankless water heaters?",
+        "Yes. We install tankless water heaters and can assess your household demand, fuel supply and installation requirements.",
+        "/services/tankless-water-heater-installation/",
+        "Tankless water heater installation"
+      ],
+      [
+        "Can I finance a water heater replacement?",
+        "Yes. Financing is available through Sunbit, subject to approval and provider terms.",
+        "/financing/",
+        "Financing information"
+      ]
+    ]
+  },
+  {
+    "id": "repairs",
+    "title": "Plumbing repairs & prevention",
+    "items": [
+      [
+        "What should I do if a pipe bursts?",
+        "If safe, shut off the main water supply. Stay away from water near electrical equipment and call an emergency plumber."
+      ],
+      [
+        "Why is my water pressure low?",
+        "Low pressure may be caused by a restricted fixture, valve, pressure regulator, leak or supply issue. We can investigate whether the problem affects one fixture or the whole building.",
+        "/services/pipe-repair/",
+        "Pipe repair"
+      ],
+      [
+        "How can I prevent frozen pipes?",
+        "Insulate exposed pipes, disconnect outdoor hoses before freezing weather and maintain adequate indoor heat. If a pipe freezes, avoid open flames and call for help if you cannot safely thaw it."
+      ]
+    ]
+  },
+  {
+    "id": "trust",
+    "title": "Insurance, warranties & financing",
+    "items": [
+      [
+        "Is Fluid Plumbing insured?",
+        "Yes. Fluid Plumbing LLC is insured and locally owned, established in 2022."
+      ],
+      [
+        "What warranty do you offer on plumbing work?",
+        "We provide a one-year labor warranty on plumbing work and a 90-day warranty on drain cleaning. Contact us directly with warranty concerns."
+      ],
+      [
+        "Do you offer financing?",
+        "Yes. Sunbit financing is available, subject to approval and applicable terms. Ask about financing before authorizing your project.",
+        "/financing/",
+        "Learn about financing"
+      ]
+    ]
+  }
+]
 ---
-<MainLayout title="Plumbing FAQs" description="Find answers to common plumbing service questions from Fluid Plumbing in Dayton and Kettering.">
-    <HeadingPage
-        title="Frequently Asked Questions"
-        imageAlt="FAQs"
-    />
-    <FaqSection />
+<MainLayout title="Plumbing FAQs in Dayton & Kettering" description="Answers to common plumbing questions about drain cleaning, sewer backups, water heaters, emergency service, pricing, warranties and financing.">
+  <HeadingPage title="Plumbing Frequently Asked Questions" description="Straightforward answers from your local Dayton-area plumber." imageAlt="Plumbing pipes" />
+  <section class="py-8 bg-white">
+    <div class="max-w-4xl mx-auto px-4 space-y-4">
+      <p>Find answers about scheduling, plumbing repairs, pricing and what to expect when you call Fluid Plumbing LLC.</p>
+      <nav aria-label="FAQ categories" class="flex flex-wrap gap-3">
+        {groups.map(group => <a href={`#${group.id}`} class="rounded-lg border border-gray-300 px-4 py-2 text-dark hover:text-primary underline">{group.title}</a>)}
+      </nav>
+    </div>
+  </section>
+  <section class="py-12 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-4 space-y-12">
+      {groups.map(group => (
+        <section id={group.id} class="scroll-mt-32 space-y-4">
+          <h2 class="font-display text-3xl text-dark">{group.title}</h2>
+          {group.items.map(([question,answer,href,label]) => (
+            <details class="bg-white rounded-xl shadow-sm border border-gray-200">
+              <summary class="cursor-pointer px-5 py-4 font-semibold text-dark text-lg">{question}</summary>
+              <div class="px-5 pb-5 text-steel-gray space-y-3">
+                <p>{answer}</p>
+                {href && <p><a href={href} class="text-primary underline font-semibold">{label}</a></p>}
+              </div>
+            </details>
+          ))}
+        </section>
+      ))}
+      <div class="bg-dark text-white p-6 rounded-xl space-y-4">
+        <h2 class="font-display text-3xl">Still have a plumbing question?</h2>
+        <p>Speak with Fluid Plumbing about your specific problem or request service online.</p>
+        <div class="flex flex-wrap gap-4">
+          <a href="tel:9373690346" class="bg-primary text-white px-5 py-3 rounded-lg font-semibold">Call (937) 369-0346</a>
+          <a href="/about/#contact" class="border border-white px-5 py-3 rounded-lg font-semibold">Request service</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </MainLayout>

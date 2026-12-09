@@ -34,7 +34,7 @@ const related = allAreas
 // const galleryImages = data.images || [data.cover];
 ---
 
-<MainLayout title={data.title}>
+<MainLayout title={`Plumber in ${data.title}`} description={data.paragraphs[0]}>
 	<!-- Hero Section -->
 	<section class="relative py-16 lg:py-20 overflow-hidden bg-dark">
 		<div class="absolute inset-0 opacity-20">
@@ -54,7 +54,7 @@ const related = allAreas
 	</section>
 
 	<!-- Intro -->
-	<SideBySide image={data.introImage} imageAlt="Alt" imageSide="right">
+	<SideBySide image={data.introImage} imageAlt={`Plumbing services in ${data.title}`} imageSide="right">
 		<h2 class="font-display text-4xl md:text-5xl text-dark mb-6">{data.heading}</h2>
 		{data.paragraphs.map((paragraph) => (
 			<p class="text-base lg:text-lg my-6">{paragraph}</p>

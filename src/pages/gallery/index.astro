@@ -39,11 +39,11 @@ const images = [
 ]
 ---
 
-<MainLayout title="Constructors - Professional Construction Solutions">
+<MainLayout title="Plumbing Project Gallery" description="Explore Fluid Plumbing project photos, including drain cleaning, fixture replacement and water heater installation.">
 	<HeadingPage title="Gallery" imageAlt="Gallery" />
 	<section class="py-20 bg-white">
 		<div class="max-w-7xl mx-auto px-4">
-			<div class="grid gap-8 grid-cols-3">
+			<div class="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
 				{
 					images.map((image) => (
 						<a href={image.img.src} class="glightbox">

@@ -38,3 +38,8 @@ We install and repair **gas, electric, and tankless water heaters**, and we'll w
 - Safe installation that protects your home and family
 
 We show up on time, treat your home with respect, and make sure the job is done right the first time. Serving **Kettering, Dayton, and surrounding areas**, we take pride in making sure your hot water stays hot-period.
+
+
+### Explore your installation options
+
+Learn more about [water heater replacement](/services/water-heater-replacement/) and [tankless water heater installation](/services/tankless-water-heater-installation/).

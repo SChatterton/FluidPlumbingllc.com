@@ -1,0 +1,27 @@
+---
+import MainLayout from '@src/layouts/MainLayout.astro'
+---
+<MainLayout title="Booking confirmation" description="Thank you for requesting plumbing service." noindex={true}>
+  <section class="px-5 py-16" aria-labelledby="confirmation-title">
+    <div class="confirmation">
+      <div class="check" aria-hidden="true">✓</div>
+      <h1 id="confirmation-title">Thank you for booking!</h1>
+      <p>If you have just completed our online booking form, your service request has been received.</p>
+      <h2>What happens next?</h2>
+      <p>Our team will review your request and contact you to confirm your appointment details. Please keep your phone handy.</p>
+      <p>If you are unsure whether your request went through, or need urgent assistance, please call us directly. Emergency service is available 24/7.</p>
+      <a class="call" href="tel:+19373690346">Call (937) 369-0346</a>
+      <a class="home" href="/">Return to homepage</a>
+    </div>
+  </section>
+</MainLayout>
+<style>
+.confirmation { max-width: 42rem; margin: auto; padding: clamp(1.5rem, 5vw, 3rem); text-align: center; border: 1px solid #dbe4ec; border-radius: 1rem; color: #172b40; background: white; }
+.check { display: grid; place-items: center; margin: 0 auto 1.25rem; width: 4rem; height: 4rem; border-radius: 50%; background: #e7f5ec; color: #17643a; font-size: 2rem; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; margin-bottom: 1rem; }
+h2 { font-size: 1.4rem; margin-top: 1.5rem; font-weight: 700; }
+p { margin: 1rem 0; line-height: 1.6; }
+.call, .home { display: block; padding: .85rem 1rem; margin-top: 1rem; border-radius: .5rem; font-weight: 700; }
+.call { background: #164b79; color: white; }
+.home { text-decoration: underline; }
+</style>

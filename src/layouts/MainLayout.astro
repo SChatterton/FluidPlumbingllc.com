@@ -9,10 +9,12 @@ import '@src/styles/style.css'
 interface Props {
 	title: string
 	description?: string
+	noindex?: boolean
 }
 
 const {
 	title,
+	noindex = false,
 	description = 'Fluid Plumbing LLC provides residential and commercial plumbing repairs, drain cleaning and water heater services in Dayton, Kettering and surrounding Ohio communities.'
 } = Astro.props
 ---
@@ -27,7 +29,7 @@ const {
 		<!-- Primary Meta -->
 		<meta name="description" content={description} />
 		<meta name="author" content="Fluid Plumbing LLC" />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
 
 		<link rel="canonical" href={`https://www.fluidplumbingllc.com${Astro.url.pathname}`} />
 		<link rel="icon" type="image/x-icon" href="/img/favicon.png" />

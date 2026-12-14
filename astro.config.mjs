@@ -75,7 +75,7 @@ export default defineConfig({
           }
       }),
       mdx(),
-      sitemap()
+      sitemap({ filter: (page) => !/\/booking-confirmation\/?$/.test(new URL(page).pathname) })
 	],
 
   vite: {

@@ -34,7 +34,10 @@ const baseClass = `
 	max-sm:w-full
 `
 
-const finalClass = `${baseClass} ${variantClasses} ${sizeClasses} ${extraClass}`
+// Workiz booking must use normal navigation rather than a lightbox iframe.
+const isWorkizBooking = href?.startsWith('https://online-booking.workiz.com/')
+const linkClass = isWorkizBooking ? extraClass.split(/\s+/).filter(c => c !== 'glightbox').join(' ') : extraClass
+const finalClass = `${baseClass} ${variantClasses} ${sizeClasses} ${linkClass}`
 ---
 
 {

@@ -1,0 +1,70 @@
+---
+const phone = '937-369-0346'
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Service Request | Fluid Plumbing LLC</title>
+    <link rel="canonical" href="https://www.fluidplumbingllc.com/booking-confirmation/" />
+    <link rel="icon" href="/img/favicon.png" />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-T4ETQX15RT"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      const workizReturn = (() => {
+        try {
+          const referrer = new URL(document.referrer);
+          return referrer.protocol === 'https:' &&
+            referrer.hostname === 'online-booking.workiz.com' &&
+            new URLSearchParams(window.location.search).get('workiz') === 'complete';
+        } catch { return false; }
+      })();
+      gtag('js', new Date());
+      if (workizReturn) gtag('set', 'ignore_referrer', true);
+      gtag('config', 'G-T4ETQX15RT');
+      gtag('config', 'AW-16506311868');
+      // Diagnostic only: do not import as a primary Ads conversion until the
+      // Workiz success redirect and attribution have been tested end-to-end.
+      // Never count an ordinary visit or a click on Schedule Service as a lead.
+      if (workizReturn) {
+        try {
+          const key = 'fluid-workiz-confirmation-last';
+          const last = Number(sessionStorage.getItem(key) || '0');
+          const now = Date.now();
+          if (now - last > 300000) {
+            sessionStorage.setItem(key, String(now));
+            gtag('event', 'workiz_booking_request', {send_to: 'G-T4ETQX15RT'});
+          }
+        } catch {
+          // Do not emit an un-deduplicated event when storage is unavailable.
+        }
+      }
+    </script>
+    <style>
+      :root { font-family: system-ui, sans-serif; color: #172a3d; background: #f4f7f9; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+      main { width: min(100%, 540px); background: white; padding: clamp(24px, 6vw, 48px); border-radius: 18px; box-shadow: 0 10px 40px rgba(17, 42, 59, .10); text-align: center; }
+      img { max-width: 180px; height: auto; margin: 0 auto 24px; display: block; }
+      h1 { font-size: clamp(1.6rem, 4.5vw, 2.15rem); margin: 0 0 12px; line-height: 1.2; }
+      p { line-height: 1.6; margin: 0 0 16px; }
+      a { color: #166082; font-weight: 650; }
+      .button { display: inline-block; margin: 12px 0 4px; padding: 13px 20px; border-radius: 8px; background: #166082; color: white; text-decoration: none; }
+      .phone { display: inline-block; margin: 8px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/img/logo.webp" alt="Fluid Plumbing LLC" />
+      <h1>Thank you for contacting Fluid Plumbing</h1>
+      <p>If you submitted a service request, our team will follow up to confirm the details and availability.</p>
+      <p>For urgent plumbing needs, please call us directly.</p>
+      <a class="phone" href={`tel:${phone}`}>{phone}</a>
+      <br />
+      <a class="button" href="/">Return to our website</a>
+    </main>
+  </body>
+</html>

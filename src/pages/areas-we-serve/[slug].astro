@@ -19,6 +19,8 @@ export const getStaticPaths = (async () => {
 const { area } = Astro.props
 const { Content } = await area.render()
 const data = area.data
+const isKettering = area.slug === 'kettering-oh'
+const bookingUrl = 'https://online-booking.workiz.com/?ac=1a82aaf9d2ea23e707b046944106c5e8fb42ea71ebad2a64f83e2e02149fb69e'
 
 // Get related equipment
 const allAreas = await getCollection('serviceAreas')
@@ -49,6 +51,15 @@ const related = allAreas
 					Plumbing services in {data.title}
 				</h1>
 				<div class="inline-flex h-1 pipe-divider w-40 mx-auto"></div>
+				{isKettering && (
+					<div class="mt-6">
+						<div class="flex flex-col sm:flex-row justify-center gap-3 max-w-md sm:max-w-none mx-auto">
+							<Button href="tel:+19373690346" variant="light" size="sm" icon="bi:telephone">Call (937) 369-0346</Button>
+							<Button href={bookingUrl} size="sm" icon="bi:calendar-check">Request service online</Button>
+						</div>
+						<p class="mt-3 text-sm text-gray-200">For urgent problems, please call. Online requests are confirmed separately.</p>
+					</div>
+				)}
 			</div>
 		</div>
 	</section>
@@ -59,10 +70,12 @@ const related = allAreas
 		{data.paragraphs.map((paragraph) => (
 			<p class="text-base lg:text-lg my-6">{paragraph}</p>
 		))}
-		<Button>
-			Message Us
-			<Icon name="bi:arrow-right" class="text-2xl" />
-		</Button>
+		{!isKettering && (
+			<Button>
+				Message Us
+				<Icon name="bi:arrow-right" class="text-2xl" />
+			</Button>
+		)}
 	</SideBySide>
 
 	<!-- Content -->

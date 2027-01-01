@@ -94,6 +94,23 @@ const {
   gtag('js', new Date());
   gtag('config', 'G-T4ETQX15RT');
   gtag('config', 'AW-16506311868');
+  // Measure intent only; never send customer-entered information.
+  document.addEventListener('click', function(event) {
+    if (!(event.target instanceof Element)) return;
+    const el = event.target.closest('a, button');
+    if (!el) return;
+    const href = el.getAttribute('href') || '';
+    const source = el.closest('#fa-mobile') ? 'mobile_bar' :
+      el.closest('#fluid-assistant') ? 'assistant' :
+      el.closest('header') ? 'header' : el.closest('footer') ? 'footer' : 'page';
+    let name = '';
+    if (href.startsWith('tel:')) name = 'phone_click';
+    else if (href.startsWith('https://online-booking.workiz.com/')) name = 'booking_click';
+    else if (el.id === 'fa-launch' || (el.id === 'fa-mobile-chat' && el.getAttribute('aria-expanded') === 'true')) name = 'assistant_open';
+    else if (el.closest('#fa-options') && el.hasAttribute('data-topic')) name = 'assistant_topic';
+    if (!name) return;
+    gtag('event', name, {send_to: 'G-T4ETQX15RT', contact_source: source});
+  });
 </script>
 
 		<!-- GLightbox -->

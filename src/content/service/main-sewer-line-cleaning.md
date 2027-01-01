@@ -23,6 +23,10 @@ featured: true
 
 When multiple fixtures back up together, the obstruction may be in the main sewer rather than a single drain. Fluid Plumbing evaluates the symptoms and accessible cleanouts before recommending a clearing method.
 
+### Signs of a main sewer stoppage
+
+Multiple fixtures backing up, sewage rising from a basement floor drain, or a toilet gurgling when another fixture drains can indicate a shared sewer blockage. Tell us whether an accessible cleanout is outside or in the basement. We assess access and pipe condition before selecting a clearing method.
+
 ### What does sewer cleaning involve?
 
 Mechanical cable cleaning may restore flow through an obstruction. If stoppages return, a camera inspection can help identify roots or damaged piping. Cleaning does not repair a broken or collapsed sewer. Stop using water if sewage is entering the building and avoid contact with contaminated water.

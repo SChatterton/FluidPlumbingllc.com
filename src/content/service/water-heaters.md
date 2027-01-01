@@ -3,7 +3,7 @@ label: "Service"
 icon: "wrench"
 title: "Water Heaters"
 cover: "@src/assets/Water-heater-install-kettering.webp"
-description: "Installation, repair, and maintenance for traditional and tankless water heaters, ensuring consistent hot water, improved efficiency, and dependable performance year-round."
+description: "Water heater repair, replacement and maintenance in Dayton and Kettering for gas, electric and tankless systems. Discuss no hot water, leaks or recurring heating issues."
 preview:
   image: "@src/assets/Water-heater-install-kettering.webp"
   title: "End-to-end water heater services"
@@ -29,6 +29,10 @@ No hot water? Leaking tank? *Water heater older than your car?* We've got it cov
 At Fluid Plumbing, **water heaters are what we do best**. Whether yours needs a quick fix or it's time for a full replacement, we'll get you back to hot showers fast with honest pricing and clean, professional work from someone who knows what they're doing.
 
 We install and repair **gas, electric, and tankless water heaters**, and we'll walk you through the best option for your home. No pressure, no upselling.
+
+### Should I repair or replace a water heater?
+
+If hot water runs out quickly, the unit is not heating, or the temperature fluctuates, a diagnosis can help determine whether a repair is practical. A leaking tank often requires replacement. Have the model, fuel type and symptoms ready when calling. For a suspected gas leak, leave the area and contact the gas utility or emergency services from a safe location.
 
 ### What we handle
 

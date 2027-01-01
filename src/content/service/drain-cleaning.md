@@ -3,7 +3,7 @@ label: "Service"
 icon: "wrench"
 title: "Drain Cleaning"
 cover: "@src/assets/drain-cleaning.webp"
-description: "Fast, professional drain clearing to remove buildup, clogs, and blockages, restoring proper flow and helping prevent messy backups and costly pipe damage."
+description: "Drain cleaning in Dayton and Kettering for clogged kitchen sinks, bathroom sinks, tubs, showers and toilets. We assess the blockage and recommend a suitable clearing method."
 preview:
   image: "@src/assets/drain-cleaning.webp"
   title: "We keep things flowing smoothly"
@@ -25,7 +25,7 @@ featured: true
 
 Clogged drain? We'll take care of it &mdash; fast and clean, without the upsell.
 
-At Fluid Plumbing, we specialize in solving stubborn drain issues other plumbers walk away from. Whether it's a slow bathroom sink, a backed-up kitchen drain, or a completely blocked main line, we'll clear it and keep it clear.
+At Fluid Plumbing, we specialize in solving stubborn drain issues other plumbers walk away from. Whether you have a slow bathroom sink, backed-up kitchen drain, clogged tub or shower, we assess which drain is affected and recommend the appropriate clearing method.
 
 We show up on time, protect your home while we work, and leave the area cleaner than we found it. No mess, no hassle &mdash; just straightforward service from a plumber who takes pride in doing it right.
 
@@ -44,4 +44,4 @@ For backups affecting multiple fixtures, see [main sewer line cleaning](/service
 
 ### Hydrojetting and drain cleaning warranty
 
-Fluid Plumbing offers hydrojetting when appropriate for the pipe condition and blockage. High-pressure water can remove accumulated debris and buildup; inspection helps determine whether jetting or another cleaning method is suitable. Drain cleaning carries a 90-day warranty. Call to discuss the scope of your service.
+Fluid Plumbing offers hydrojetting when appropriate for the pipe condition and blockage. High-pressure water can remove accumulated debris and buildup; inspection helps determine whether jetting or another cleaning method is suitable. Drain clearing carries a 90-day warranty, except toilet auger service, which has a 3-day warranty. Call to discuss the scope of your service.

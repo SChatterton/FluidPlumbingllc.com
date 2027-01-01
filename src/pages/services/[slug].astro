@@ -16,6 +16,8 @@ export const getStaticPaths = (async () => {
 const { service } = Astro.props
 const { Content } = await service.render()
 const data = service.data
+const priorityService = ['drain-cleaning', 'main-sewer-line-cleaning', 'water-heaters', 'water-heater-replacement'].includes(service.slug)
+const bookingUrl = 'https://online-booking.workiz.com/?ac=1a82aaf9d2ea23e707b046944106c5e8fb42ea71ebad2a64f83e2e02149fb69e'
 ---
 
 <MainLayout title={`${data.title} in Dayton, OH`} description={data.description}>
@@ -36,6 +38,12 @@ const data = service.data
 			<p class="text-xl md:text-2xl text-gray-200 max-w-4xl mx-auto">
 				{data.description}
 			</p>
+			{priorityService && (
+				<div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+					<a href="tel:+19373690346" class="rounded-lg bg-white text-dark px-5 py-3 font-bold">Call (937) 369-0346</a>
+					<a href={bookingUrl} class="rounded-lg bg-primary text-white px-5 py-3 font-bold">Request service online</a>
+				</div>
+			)}
 		</div>
 	</section>
 
@@ -103,12 +111,11 @@ const data = service.data
 							Call Now
 						</a>
 						<a
-							href="https://online-booking.workiz.com/?ac=1a82aaf9d2ea23e707b046944106c5e8fb42ea71ebad2a64f83e2e02149fb69e"
-							target="_blank"
-							class="glightbox mt-4 w-full bg-white hover:bg-primary-soft text-primary border-2 border-primary font-bold py-3 rounded-lg flex items-center justify-center gap-3 transition"
+							href={bookingUrl}
+							class="mt-4 w-full bg-white hover:bg-primary-soft text-primary border-2 border-primary font-bold py-3 rounded-lg flex items-center justify-center gap-3 transition"
 						>
 							<Icon name="bi:wrench" class="text-xl" />
-							Schedule Service
+							Request Service Online
 						</a>
 					</div>
 				</div>

@@ -20,6 +20,12 @@ const options = [
     <header><div><strong id="fa-title">Fluid Plumbing LLC</strong><small>Automated booking assistant</small></div><button id="fa-close" type="button" aria-label="Close assistant">×</button></header>
     <div class="fa-body">
       <p id="fa-answer" aria-live="polite">Hi! How can we help you today?</p>
+      <form id="fa-ai" hidden>
+        <label for="fa-question">Ask a general plumbing service question</label>
+        <small>Automated AI assistant powered by Cloudflare. Do not include names, contact details, addresses or payment information. Questions are processed to select service information, not to diagnose or confirm appointments.</small>
+        <textarea id="fa-question" maxlength="300" rows="2" placeholder="e.g. What affects sewer cleaning cost?" required></textarea>
+        <button id="fa-ask" type="submit">Ask assistant</button>
+      </form>
       <div id="fa-options">
         {options.map(([key,label]) => <button type="button" data-topic={key}>{label}</button>)}
       </div>
@@ -47,6 +53,52 @@ if (root) {
  const call = root.querySelector<HTMLAnchorElement>('#fa-call')!
  const faq = root.querySelector<HTMLAnchorElement>('#fa-faq')!
  const back = root.querySelector<HTMLButtonElement>('#fa-back')!
+ const form = root.querySelector<HTMLFormElement>('#fa-ai')!
+ const question = root.querySelector<HTMLTextAreaElement>('#fa-question')!
+ const ask = root.querySelector<HTMLButtonElement>('#fa-ask')!
+ let checkedAI = false
+ let previous = 'other'
+ let pending = false
+ async function checkAI() {
+   if (checkedAI) return
+   checkedAI = true
+   try {
+     const r = await fetch('/api/assistant', {cache:'no-store', signal:AbortSignal.timeout(2500)})
+     if(r.ok && (await r.json()).enabled === true) form.hidden = false
+   } catch { /* preserve existing options */ }
+ }
+ form.addEventListener('submit', async event => {
+   event.preventDefault()
+   if(pending || !question.value.trim()) return
+   const q = question.value.trim()
+   question.value = ''
+   pending = true
+   ask.disabled = true
+   answer.textContent = 'Finding the right service information…'
+   try {
+     const r = await fetch('/api/assistant', {
+       method:'POST', headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({question:q,previous}), signal:AbortSignal.timeout(7000), cache:'no-store'
+     })
+     if(!r.ok) throw Error('unavailable')
+     const data = await r.json()
+     if(typeof data.answer !== 'string' || data.answer.length > 650) throw Error('invalid')
+     answer.textContent = data.answer
+     previous = typeof data.topic === 'string' ? data.topic : 'other'
+     actions.hidden = false
+     options.hidden = true
+     const urgent = ['gas','electrical','sewage','emergency'].includes(previous)
+     book.hidden = urgent
+     faq.hidden = urgent
+   } catch {
+     answer.textContent = 'The AI assistant is temporarily unavailable. Choose a topic below or call (937) 369-0346.'
+     options.hidden = false
+     actions.hidden = true
+   } finally {
+     pending = false
+     ask.disabled = false
+   }
+ })
  const replies: Record<string,string> = {
  schedule: 'Choose an appointment through our online booking system, or call us to discuss availability.',
  emergency: 'We offer 24/7 emergency plumbing service. Please call directly for urgent assistance.',
@@ -60,7 +112,7 @@ if (root) {
    launch.hidden = open
    launch.setAttribute('aria-expanded', String(open))
    mobileChat.setAttribute('aria-expanded', String(open))
-   if(open) close.focus(); else (mobileChat.getClientRects().length ? mobileChat : launch).focus()
+   if(open) { close.focus(); void checkAI() } else (mobileChat.getClientRects().length ? mobileChat : launch).focus()
  }
  launch.addEventListener('click', () => toggle(true))
  mobileChat.addEventListener('click', () => toggle(panel.hidden))
@@ -71,6 +123,8 @@ if (root) {
    if (!(target instanceof HTMLButtonElement)) return
    const topic = target.dataset.topic || ''
    if (!replies[topic]) return
+   if(pending) return
+   previous = topic
    answer.textContent = replies[topic]
    options.hidden = true
    actions.hidden = false
@@ -79,6 +133,7 @@ if (root) {
    ;(topic === 'emergency' ? call : book).focus()
  })
  back.addEventListener('click', () => {
+   previous = 'other'
    answer.textContent = 'How can we help you today?'
    actions.hidden = true
    options.hidden = false
@@ -100,6 +155,10 @@ small { display:block; font-size:12px; line-height:1.4; }
 #fa-close { font-size:26px; min-width:44px; min-height:44px; cursor:pointer; }
 .fa-body { padding:14px; }
 #fa-answer { background:#eef4f7; padding:12px; border-radius:10px; margin-bottom:12px; line-height:1.5; }
+#fa-ai { display:grid; gap:8px; margin-bottom:12px; }
+#fa-question { width:100%; border:1px solid #b6c7d1; border-radius:8px; padding:8px; font:inherit; resize:vertical; }
+#fa-ask { background:#164b79; color:white; border-radius:8px; min-height:44px; padding:8px; font-weight:700; cursor:pointer; }
+#fa-ask:disabled { opacity:.65; }
 #fa-options, #fa-actions { display:grid; gap:8px; margin-bottom:12px; }
 #fa-options button, #fa-actions a, #fa-back { display:block; border:1px solid #b6c7d1; border-radius:8px; padding:10px; min-height:44px; text-align:center; cursor:pointer; text-decoration:none; }
 #fa-book, #fa-call { background:#164b79; color:white; font-weight:700; }
